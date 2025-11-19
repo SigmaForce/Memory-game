@@ -35,7 +35,7 @@ const SCORE_ITEMS = [
 const ScoreItem = ({ icon: Icon, label, value, color }: ScoreItemProps) => (
   <div className="flex w-[130px] items-center justify-center gap-2 text-lg text-white">
     <Icon className={cn("h-5 w-5", color)} />
-    {label}:<span className="min-w-[16px]">{value}</span>
+    {label}:<span className="min-w-4">{value}</span>
   </div>
 );
 
