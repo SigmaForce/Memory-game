@@ -1,5 +1,7 @@
+import { ANIMATIONS } from "@/constants";
 import { cn } from "@/lib/utils";
 import { Brain, Sparkles, Zap } from "lucide-react";
+import { motion } from "motion/react";
 
 const DIFFICULTIES = [
   {
@@ -22,7 +24,10 @@ const DIFFICULTIES = [
 function DifficultySelector() {
   return (
     <div className="flex min-h-screen w-full flex-col items-center justify-center gap-4 bg-blue-200 p-4 sm:gap-8 sm:p-8">
-      <div className="flex flex-col w-full gap-6">
+      <motion.div
+        {...ANIMATIONS.fadeInUp}
+        className="flex flex-col w-full gap-6"
+      >
         <h2 className="mb-2 text-center text-2xl font-bold text-white sm:mb-4 sm:text-3xl">
           Select Difficulty
         </h2>
@@ -45,7 +50,7 @@ function DifficultySelector() {
             </button>
           ))}
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

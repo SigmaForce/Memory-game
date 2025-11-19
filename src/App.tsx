@@ -5,7 +5,7 @@ import ScoreBoard from "./components/ScoreBoard";
 
 function App() {
   const gameCompleted = false;
-  const difficulty = null;
+  const difficulty = "easy";
 
   if (!difficulty) return <DifficultySelector />;
   return (
