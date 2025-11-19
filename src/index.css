@@ -1,5 +1,27 @@
 @import "tailwindcss";
 
+@theme {
+  --color-gray-100: #8899a6;
+  --color-gray-200: #38444d;
+  --color-pink: #f231a5;
+  --color-blue-100: #0a0c21;
+  --color-blue-200: #000010;
+}
+
+@layer utilities {
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+}
+
 :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
