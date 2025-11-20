@@ -10,7 +10,7 @@ import { motion } from "motion/react";
 
 type ScoreBoardProps = {
   moves: number;
-  time: number;
+  time: string;
   onRestart: () => void;
 };
 

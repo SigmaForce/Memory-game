@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 import { Sparkles } from "lucide-react";
-import { useState } from "react";
 
 const CARD_STYLES = {
   base: "absolute flex h-full w-full items-center justify-center rounded-xl border-2 backface-hidden",
@@ -11,19 +10,16 @@ const CARD_STYLES = {
 
 type CardProps = {
   emoji: string;
+  isFlipped: boolean;
+  isMatched: boolean;
+  onClick: () => void;
 };
 
-function Card({ emoji }: CardProps) {
-  const [isFlipped, setIsFlipped] = useState(false);
-
-  const handleClick = () => {
-    setIsFlipped(!isFlipped);
-  };
-
+function Card({ emoji, isFlipped, isMatched, onClick }: CardProps) {
   return (
     <div
       className="relative h-16 w-16 cursor-pointer xs:h-20 xs:w-20 sm:h-24 sm:w-24"
-      onClick={handleClick}
+      onClick={onClick}
     >
       <div
         className={cn(
@@ -34,7 +30,15 @@ function Card({ emoji }: CardProps) {
         <div className={cn(CARD_STYLES.base, CARD_STYLES.back)}>
           <Sparkles className="size-6 sm:size-8 animate-pulse text-white" />
         </div>
-        <div className={cn(CARD_STYLES.base, CARD_STYLES.front)}>{emoji}</div>
+        <div
+          className={cn(
+            CARD_STYLES.base,
+            CARD_STYLES.front,
+            isMatched && "bg-gray-300"
+          )}
+        >
+          {emoji}
+        </div>
       </div>
     </div>
   );
